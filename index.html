@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Translator with Okapi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Translator</h1>
+        <p class="subtitle">Extract text and translate</p>
+    </header>
+
+    <div class="main-content">
+        <div class="info-box">
+            <h4>Supported File Formats</h4>
+            <div><p>📁 Drag & drop your file here or click to browse</p>
+                <p><small>Supported: PDF, PPT, DOC, XLS, TXT, HTML, RTF</small></p>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-box" id="dropZone">
+                <div class="upload-icon">📁</div>
+                <p>Drag & drop your file here or click to browse</p>
+                <p><small>Max file size: 50MB</small></p>
+                <input type="file" id="fileInput" class="file-input" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,.html,.htm,.rtf">
+            </div>
+
+            <div class="language-selector">
+                <label for="targetLanguage">Translate to:</label>
+                <select id="targetLanguage">
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ru">Russian</option>
+                    <option value="zh">Chinese</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ar">Arabic</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <div class="status-indicator" id="statusIndicator" style="display: none;">
+            <div class="spinner"></div>
+            <span id="statusText">Processing document...</span>
+        </div>
+
+        <div class="text-sections">
+            <div class="text-section">
+                <h3>Extracted Text <span class="format-badge" id="originalFormat">Original</span></h3>
+                <textarea id="extractedText" placeholder="Extracted text will appear here..." readonly></textarea>
+                <div class="action-buttons">
+                    <button class="btn" id="copyTextBtn" disabled>Copy Text</button>
+                    <button class="btn btn-secondary" id="clearTextBtn" disabled>Clear</button>
+                </div>
+            </div>
+
+            <div class="text-section">
+                <h3>Translated Text <span class="format-badge" id="targetLanguageBadge">ES</span></h3>
+                <textarea id="translatedText" placeholder="Translated text will appear here..."></textarea>
+                <div class="action-buttons">
+                    <button class="btn btn-success" id="downloadBtn" disabled>Download Translated File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
